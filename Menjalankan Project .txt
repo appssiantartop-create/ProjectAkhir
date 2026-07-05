@@ -1,0 +1,2 @@
+menjalankan backend : Masuk ke folder back melalui terminal kemudian "nodemon start"
+menjalankan frontend : Masuk ke folder front1 melalui terminal kemudian "npm run dev"

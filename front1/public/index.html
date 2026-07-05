@@ -1,0 +1,352 @@
+<!--
+//Dany Dwi Wahyu Wicaksono
+//05 July 2026
+//081555984984
+// di buat dari IBM BOB
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asisten Obat AI</title>
+  <!-- Tailwind CSS v4 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-slate-800 antialiased overflow-x-hidden selection:bg-teal-500 selection:text-white pb-28">
+  <div class="app-wrapper flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="w-full sticky top-0 z-40 glass border-b border-slate-200/50">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-white shadow-lg shadow-blue-500/20" style="background:#0F62FE">
+            <i data-lucide="pill" style="width:18px;height:18px;"></i>
+          </span>
+          <span class="font-bold text-lg text-slate-900">Asisten Obat AI</span>
+        </div>
+        <nav class="items-center gap-4 hidden sm:flex">
+          <a href="#features-section" class="text-slate-600 hover:text-blue-600 transition-colors duration-200 text-sm font-medium">Fitur</a>
+          <a href="#how-section" class="text-slate-600 hover:text-blue-600 transition-colors duration-200 text-sm font-medium">Cara Kerja</a>
+          <a href="#scanner-card" class="px-4 py-1.5 rounded-lg text-white font-semibold text-sm shadow-lg shadow-blue-600/30 hover:opacity-90 transition" style="background:#0F62FE">Coba Sekarang</a>
+        </nav>
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <!-- Mobile nav dropdown -->
+      <div id="mobile-nav" class="hidden sm:hidden border-t border-slate-200/50 bg-white/90 backdrop-blur-md px-4 py-3 space-y-2">
+        <a href="#features-section" class="block py-2 text-slate-700 font-medium text-sm hover:text-blue-600 transition-colors mobile-nav-link">Fitur</a>
+        <a href="#how-section" class="block py-2 text-slate-700 font-medium text-sm hover:text-blue-600 transition-colors mobile-nav-link">Cara Kerja</a>
+        <a href="#scanner-card" class="block py-2 text-center rounded-lg text-white font-semibold text-sm shadow-lg shadow-blue-600/30" style="background:#0F62FE">Coba Sekarang</a>
+      </div>
+
+    </header>
+
+    <main class="w-full flex-grow">
+
+      <!-- Hero Section -->
+      <section class="w-full" style="background: linear-gradient(135deg, #f0f7ff 0%, #e8fdf5 50%, #f9fafb 100%);">
+        <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 md:py-20 grid md:grid-cols-2 gap-8 md:gap-10 items-center">
+          <!-- Hero Text -->
+          <div class="text-center md:text-left scale-hover">
+            <span class="inline-block px-3 py-1 rounded-full font-semibold mb-4 border border-sky-400/30 text-sky-600 bg-sky-50" style="font-size:12px;">🤖 Didukung Gemini AI</span>
+            <h1 class="font-extrabold leading-tight mb-4 text-3xl sm:text-4xl md:text-5xl text-slate-950">
+              Kenali Obat Anda<br>
+              <span style="color:#0F62FE">Dengan AI Cerdas</span>
+            </h1>
+            <p class="mb-6 leading-relaxed text-sm sm:text-base text-slate-600">
+              Scan foto obat atau resep, lalu tanya apa saja kepada asisten AI kami. Dapatkan informasi lengkap tentang fungsi, dosis, efek samping, dan interaksi obat secara instan.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium border border-slate-200 shadow-sm bg-white text-slate-700" style="font-size:13px;">
+                <i data-lucide="shield-check" style="width:14px;height:14px;color:#10b981;"></i> Aman & Terpercaya
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium border border-slate-200 shadow-sm bg-white text-slate-700" style="font-size:13px;">
+                <i data-lucide="zap" style="width:14px;height:14px;color:#0F62FE;"></i> Respons Cepat
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium border border-slate-200 shadow-sm bg-white text-slate-700" style="font-size:13px;">
+                <i data-lucide="globe" style="width:14px;height:14px;color:#7c3aed;"></i> Bahasa Indonesia
+              </span>
+            </div>
+          </div>
+
+          <!-- Scanner Card — preview only, no buttons -->
+          <div id="scanner-card" class="glass rounded-3xl p-5 sm:p-6 scan-window scan-glow transition-all duration-500 hover:border-teal-500/30">
+            <div class="scan-line"></div>
+            <div class="rounded-2xl border border-dashed p-6 sm:p-8 text-center" style="border-color:rgba(16,185,129,0.35); background:rgba(16,185,129,0.03)">
+              <!-- Preview image area (shown after upload) -->
+              <div id="preview-container" class="hidden mb-2 relative">
+                <img id="preview-img" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 shadow" alt="Preview">
+                <button id="clear-preview" class="absolute top-1 right-1 w-7 h-7 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition text-xs font-bold">✕</button>
+              </div>
+              <!-- Placeholder (shown when no image) -->
+              <div id="upload-placeholder" class="py-4">
+                <div class="flex items-center justify-center gap-4 mb-4">
+                  <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl text-white shadow-lg shadow-blue-500/20" style="background:#0F62FE">
+                    <i data-lucide="camera" style="width:26px;height:26px;"></i>
+                  </span>
+                  <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl border border-teal-500/20 text-teal-400" style="background:rgba(16,185,129,0.1)">
+                    <i data-lucide="upload-cloud" style="width:26px;height:26px;"></i>
+                  </span>
+                </div>
+                <h2 class="font-bold mb-1 text-lg sm:text-xl text-slate-900">Scan Obat Anda</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Gunakan tombol 📷 atau ⬆️ di bar atas untuk mengambil foto atau mengunggah gambar kemasan obat / resep dokter</p>
+              </div>
+              <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" class="hidden" aria-hidden="true" tabindex="-1">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features-section" class="w-full py-10 sm:py-14" style="background:#F9FAFB;">
+        <div class="max-w-6xl mx-auto px-4">
+          <h2 class="font-extrabold text-center mb-2 text-xl sm:text-2xl text-slate-900">Fitur Unggulan</h2>
+          <p class="text-center text-slate-500 text-xs sm:text-sm mb-7">Semua yang Anda butuhkan dalam satu platform</p>
+
+          <!-- Pill-badge card rows -->
+          <div class="info-card-row">
+            <!-- Row 1 -->
+            <div class="info-pill-row">
+              <div class="info-pill" style="--pill-color:#10b981; --pill-bg:rgba(16,185,129,0.08);">
+                <span class="info-pill-icon" style="color:#10b981;"><i data-lucide="scan" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Scan Obat</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#10b981;">Foto & PDF</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#0F62FE; --pill-bg:rgba(15,98,254,0.08);">
+                <span class="info-pill-icon" style="color:#0F62FE;"><i data-lucide="message-circle" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">ChatBot</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#0F62FE;">24/7 Aktif</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#7c3aed; --pill-bg:rgba(124,58,237,0.08);">
+                <span class="info-pill-icon" style="color:#7c3aed;"><i data-lucide="shield-check" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Terpercaya</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#7c3aed;">Gemini AI</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#f59e0b; --pill-bg:rgba(245,158,11,0.08);">
+                <span class="info-pill-icon" style="color:#f59e0b;"><i data-lucide="zap" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Respons</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#f59e0b;">Instan</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#06b6d4; --pill-bg:rgba(6,182,212,0.08);">
+                <span class="info-pill-icon" style="color:#06b6d4;"><i data-lucide="globe" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Bahasa</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#06b6d4;">Indonesia</span>
+              </div>
+            </div>
+
+            <!-- Row 2 – detail badges -->
+            <div class="info-pill-row mt-3">
+              <div class="info-pill" style="--pill-color:#10b981; --pill-bg:rgba(16,185,129,0.06);">
+                <span class="info-pill-icon" style="color:#10b981;"><i data-lucide="pill" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Nama Obat</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#10b981;">Otomatis</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#ef4444; --pill-bg:rgba(239,68,68,0.07);">
+                <span class="info-pill-icon" style="color:#ef4444;"><i data-lucide="alert-triangle" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Efek Samping</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#ef4444;">Terdeteksi</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#0F62FE; --pill-bg:rgba(15,98,254,0.06);">
+                <span class="info-pill-icon" style="color:#0F62FE;"><i data-lucide="droplets" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Dosis</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#0F62FE;">Presisi</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#7c3aed; --pill-bg:rgba(124,58,237,0.06);">
+                <span class="info-pill-icon" style="color:#7c3aed;"><i data-lucide="refresh-cw" style="width:15px;height:15px;"></i></span>
+                <span class="info-pill-label">Interaksi Obat</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#7c3aed;">Diperiksa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-section" class="w-full py-10 sm:py-14">
+        <div class="max-w-6xl mx-auto px-4">
+          <h2 class="font-extrabold text-center mb-2 text-xl sm:text-2xl text-slate-900">Cara Kerja</h2>
+          <p class="text-center text-slate-500 text-xs sm:text-sm mb-7">4 langkah mudah untuk kenali obat Anda</p>
+
+          <!-- Horizontal step pill bar -->
+          <div class="info-card-row">
+            <div class="info-pill-row">
+              <div class="info-pill" style="--pill-color:#0F62FE; --pill-bg:rgba(15,98,254,0.08);">
+                <span class="step-badge" style="background:#0F62FE;">1</span>
+                <span class="info-pill-icon" style="color:#0F62FE;"><i data-lucide="camera" style="width:14px;height:14px;"></i></span>
+                <span class="info-pill-label">Ambil / Upload</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#0F62FE;">Foto atau PDF</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#10b981; --pill-bg:rgba(16,185,129,0.08);">
+                <span class="step-badge" style="background:#10b981;">2</span>
+                <span class="info-pill-icon" style="color:#10b981;"><i data-lucide="scan-line" style="width:14px;height:14px;"></i></span>
+                <span class="info-pill-label">AI Analisis</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#10b981;">Gemini Scan</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#7c3aed; --pill-bg:rgba(124,58,237,0.08);">
+                <span class="step-badge" style="background:#7c3aed;">3</span>
+                <span class="info-pill-icon" style="color:#7c3aed;"><i data-lucide="sparkles" style="width:14px;height:14px;"></i></span>
+                <span class="info-pill-label">Hasil Instan</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#7c3aed;">Popup Detail</span>
+              </div>
+              <div class="info-pill" style="--pill-color:#f59e0b; --pill-bg:rgba(245,158,11,0.08);">
+                <span class="step-badge" style="background:#f59e0b;">4</span>
+                <span class="info-pill-icon" style="color:#f59e0b;"><i data-lucide="message-circle" style="width:14px;height:14px;"></i></span>
+                <span class="info-pill-label">Tanya Lanjut</span>
+                <span class="info-pill-divider"></span>
+                <span class="info-pill-value" style="color:#f59e0b;">Chat AI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-10 border-t border-slate-200 bg-slate-50/50">
+      <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+        <div class="glass rounded-2xl p-4 sm:p-5 inline-flex flex-col items-center gap-2 max-w-xl mx-auto">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-teal-100 text-teal-600 border border-teal-200">
+            <i data-lucide="shield-check" style="width:20px;height:20px;"></i>
+          </span>
+          <h3 class="font-bold text-sm sm:text-base text-slate-900">Privasi & Keamanan</h3>
+          <p class="text-xs text-slate-600 text-center">Gambar dan data Anda diproses secara aman. Kami tidak menyimpan informasi pribadi Anda tanpa izin.</p>
+        </div>
+        <p class="text-slate-500 max-w-xl mx-auto leading-relaxed" style="font-size:11px;">
+          ⚠️ Disclaimer: Informasi yang diberikan oleh Asisten Obat AI hanya bersifat edukatif dan tidak menggantikan saran medis profesional. Selalu konsultasikan dengan dokter atau apoteker untuk kondisi medis Anda.
+        </p>
+        <p class="text-slate-400" style="font-size:11px;">© 2026 Asisten Obat AI · Didukung Google Gemini AI · Dibuat oleh Dany Dwi Wahyu Wicaksono</p>
+      </div>
+    </footer>
+
+    <!-- Chat Output Panel — muncul di atas dock saat ada pesan -->
+    <div id="chat-panel-wrap" class="fixed bottom-0 left-0 right-0 z-39 hidden">
+      <div class="max-w-3xl mx-auto px-4">
+        <!-- Chat Panel Card (History container) -->
+        <div id="chat-panel-card" class="chat-panel-float flex flex-col">
+          <!-- Chat Panel Header -->
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200/50 mb-2">
+            <div class="flex items-center gap-1.5 text-slate-700 font-semibold text-sm">
+              <i data-lucide="message-square" style="width:16px;height:16px;color:#0F62FE;"></i>
+              <span>Riwayat Chat</span>
+            </div>
+            <button id="close-chat-btn" class="text-slate-400 hover:text-slate-600 transition p-1 rounded-lg hover:bg-slate-100/80 cursor-pointer" title="Tutup Chat">
+              <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+          
+          <!-- Scrollable Chat Panel -->
+          <div id="chat-panel" class="space-y-3 overflow-y-auto pb-2 flex-grow">
+            <!-- Typing indicator -->
+            <div id="typing-bubble" class="flex justify-start hidden">
+              <div class="glass rounded-2xl rounded-bl-md px-4 py-2.5 shadow-md typing" aria-live="polite" aria-label="AI sedang mengetik">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Chat Input Dock — fixed bottom (elegant) -->
+    <div id="chat-dock" class="chat-dock fixed bottom-0 left-0 right-0 z-40 px-4 pb-4 pt-3">
+      <!-- glow bar dekoratif -->
+      <div class="dock-glow-bar"></div>
+      <div class="dock-inner max-w-3xl mx-auto rounded-2xl px-3 py-2.5">
+        <div class="flex gap-2 items-center">
+          <!-- Tombol Toggle History Chat -->
+          <button type="button" id="toggle-history-btn" title="Tampilkan / Sembunyikan Riwayat Chat"
+            class="dock-btn dock-btn-history flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl relative">
+            <i id="toggle-history-icon" data-lucide="messages-square" style="width:16px;height:16px;"></i>
+            <span id="toggle-history-badge" class="history-badge hidden"></span>
+          </button>
+          <!-- Tombol Kamera -->
+          <button type="button" id="camera-btn" title="Kamera"
+            class="dock-btn dock-btn-primary flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl text-white">
+            <i data-lucide="camera" style="width:16px;height:16px;"></i>
+          </button>
+          <!-- Tombol Upload -->
+          <button type="button" id="upload-btn" title="Unggah Gambar"
+            class="dock-btn dock-btn-secondary flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl text-slate-500">
+            <i data-lucide="upload" style="width:16px;height:16px;"></i>
+          </button>
+          <!-- Input -->
+          <div class="flex-1 relative">
+            <textarea
+              id="chat-input"
+              rows="1"
+              placeholder="Tanyakan sesuatu tentang obat..."
+              class="dock-textarea w-full resize-none rounded-xl px-4 py-2 text-sm text-slate-800 placeholder-slate-400 leading-snug"
+              style="max-height:96px;"
+            ></textarea>
+            <!-- typing glow indicator -->
+            <div id="input-glow" class="input-glow hidden"></div>
+          </div>
+          <!-- Kirim -->
+          <button id="send-btn"
+            class="dock-btn dock-btn-send flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-xl text-white">
+            <i data-lucide="send" style="width:15px;height:15px;"></i>
+          </button>
+        </div>
+        <!-- Quick chips -->
+        <div class="flex flex-wrap gap-1.5 mt-2.5 overflow-x-auto pb-0.5 chips-row">
+          <button class="quick-question chip">💊 Fungsi obat ini?</button>
+          <button class="quick-question chip">⚠️ Efek samping?</button>
+          <button class="quick-question chip">💉 Dosis yang tepat?</button>
+          <button class="quick-question chip">🔄 Interaksi obat?</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-36 z-50 hidden">
+      <div id="toast-content" class="glass px-5 py-2.5 rounded-full shadow-lg text-white font-medium text-center border border-white/20 text-sm" style="background:rgba(15,98,254,0.85)"></div>
+    </div>
+
+    <!-- stub elemen untuk event listener popup (tidak tampil) -->
+    <div id="ai-popup" class="hidden" aria-hidden="true">
+      <div id="ai-popup-backdrop"></div>
+      <div id="ai-popup-body"></div>
+      <button id="ai-popup-close"></button>
+      <button id="ai-popup-copy"></button>
+      <button id="ai-popup-ask-more"></button>
+    </div>
+
+    <!-- Camera modal -->
+    <div id="camera-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+      <div class="glass rounded-3xl p-5 w-full max-w-sm mx-4 text-center">
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Kamera</h3>
+        <p class="text-sm text-slate-600 mb-4">Izin kamera diperlukan. Atau gunakan tombol "Unggah Gambar" untuk memilih file dari perangkat Anda.</p>
+        <video id="camera-video" class="w-full rounded-xl mb-3 hidden" autoplay playsinline></video>
+        <div class="flex gap-2">
+          <button id="capture-btn" class="flex-1 py-2.5 rounded-xl text-white font-semibold hidden" style="background:#10b981">Ambil Foto</button>
+          <button id="close-camera" class="flex-1 py-2.5 rounded-xl font-semibold border border-slate-200 text-slate-700 bg-white hover:bg-slate-50 transition">Tutup</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="capture-canvas" class="hidden"></canvas>
+
+  </div>
+
+  <!-- Entry point — ES Module (otomatis deferred, DOM pasti sudah siap) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

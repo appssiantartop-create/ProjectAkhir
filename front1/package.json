@@ -1,0 +1,17 @@
+{
+  "name": "front1",
+  "version": "1.0.0",
+  "description": "Asisten Obat AI - Frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "keywords": [],
+  "author": "Dany Dwi Wahyu Wicaksono",
+  "license": "ISC",
+  "type": "module"
+}
